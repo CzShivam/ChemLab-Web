@@ -37,7 +37,8 @@ def experiments():
     return [{"id":i,"name":name} for i,name in enumerate(["Water hardness","Boiler treatment","Lubricants","Polymer classification","Electronic configuration","Wavelength conversion","Beer-Lambert law","IR functional groups"],1)]
 @app.post("/api/calculate")
 def calculate(data: Calculation):
-    v=data.values; i=data.experiment
+    defaults={"edta":10,"molarity":0.01,"sample":50,"volume":1000,"ca":100,"mg":50,"v40":100,"v100":10,"flash":210,"fire":230,"cloud":-5,"pour":-15,"polymer":"PVC","atomic":6,"wavelength":0.5,"absorbance":0.5,"epsilon":1000,"path":1,"peak":1700}
+    v={**defaults,**data.values}; i=data.experiment
     try:
         if i==1:
             edta,m,s=n(v,"edta"),n(v,"molarity"),n(v,"sample")
